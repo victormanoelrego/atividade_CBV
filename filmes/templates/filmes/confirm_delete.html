@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Excluir Filme</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f5f6fa;
+            color: #2f3640;
+        }
+        .delete-container {
+            max-width: 500px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 0 10px #dcdde1;
+        }
+        h2 { color: #c23616; }
+        form {
+            margin-top: 20px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #c23616;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover { background: #e84118; }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            color: #273c75;
+            text-decoration: none;
+        }
+        a:hover { text-decoration: underline; }
+    </style>
+</head>
+<body>
+    <div class="delete-container">
+        <h2>Excluir Filme</h2>
+        <p>Tem certeza que deseja excluir "<strong>{{ object.titulo }}</strong>"?</p>
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit">Confirmar Exclusão</button>
+        </form>
+        <a href="{% url 'listar_filmes' %}">Cancelar</a>
+    </div>
+</body>
+</html>

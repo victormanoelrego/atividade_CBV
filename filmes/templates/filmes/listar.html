@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Catálogo de Filmes</title>
+    <style>
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f5f6fa;
+            color: #2f3640;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: #850303;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        main {
+            max-width: 800px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #dcdde1;
+        }
+        h1 {
+            text-align: center;
+            color: #000000;
+        }
+        a.botao {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #a10f0f;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            margin-bottom: 20px;
+        }
+        a.botao:hover { background: #4cd137; }
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        li {
+            padding: 15px;
+            border-bottom: 1px solid #dcdde1;
+        }
+        li a {
+            text-decoration: none;
+            color: #273c75;
+            font-weight: bold;
+        }
+        li a:hover { color: #487eb0; }
+    </style>
+</head>
+<body>
+    <header><h1>🎬 Catálogo de Filmes</h1></header>
+    <main>
+        <a href="{% url 'novo_filme' %}" class="botao">+ Adicionar Filme</a>
+        <ul>
+            {% for filme in filmes %}
+                <li>
+                    <a href="{% url 'detalhe_filme' filme.id %}">{{ filme.titulo }}</a>
+                    <span> • {{ filme.genero }} ({{ filme.ano_lancamento }})</span>
+                </li>
+            {% empty %}
+                <p>Nenhum filme cadastrado ainda 😢</p>
+            {% endfor %}
+        </ul>
+    </main>
+</body>
+</html>
